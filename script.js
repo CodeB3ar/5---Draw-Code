@@ -1,5 +1,6 @@
 const glass = document.querySelector(".magnifying-glass");
 const logos = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
 
 let x = 0;
 let y = 0;
@@ -21,9 +22,13 @@ document.onkeydown = function (event) {
     glass.style.left = x - 10 + "px";
     glass.style.top = y - 10 + "px";
 
+
+    stage.className = "stage";
+
     for(const logo of logos) {
         if (x===logo.offsetLeft && y===logo.offsetTop) {
             logo.classList.add("big");
+            stage.classList.add("open-" + logo.id);
         } else {
             logo.classList.remove("big");
         }
